@@ -229,248 +229,35 @@ fadehalf: !byte 0        ; which color RAM half is next
 dither1: !byte %11001100, %00110011
 dither2: !byte %11000000, %00001100, %00110000, %00000011
 
-; ---- the custom tiles ----
+; ---- the custom tiles (assets_src/*.aseprite, exported by WarpEngine Paint) ----
 ; the platform after platform.svg: a lit grass edge (10, $d023),
 ; grass with dark tufts (11, the cell color), dirt (01, $d022)
 ; with dark stones; one 16x16 tile = 2x2 multicolor chars
-tile_gfx:
-                         ; CH_PTL: top-left
-    !byte %10101010   ; LLLL
-    !byte %11001100   ; G.G.
-    !byte %11111111   ; GGGG
-    !byte %01010101   ; BBBB
-    !byte %01010101   ; BBBB
-    !byte %01000101   ; B.BB
-    !byte %01000101   ; B.BB
-    !byte %01010101   ; BBBB
-                         ; CH_PTR: top-right
-    !byte %10101010   ; LLLL
-    !byte %11110011   ; GG.G
-    !byte %11111111   ; GGGG
-    !byte %01010101   ; BBBB
-    !byte %01010101   ; BBBB
-    !byte %01010101   ; BBBB
-    !byte %01010101   ; BBBB
-    !byte %01010101   ; BBBB
-                         ; CH_PBL: bottom-left
-    !byte %01010101   ; BBBB
-    !byte %01010101   ; BBBB
-    !byte %01010101   ; BBBB
-    !byte %01010001   ; BB.B
-    !byte %01010001   ; BB.B
-    !byte %01010101   ; BBBB
-    !byte %01010101   ; BBBB
-    !byte %01010101   ; BBBB
-                         ; CH_PBR: bottom-right
-    !byte %00010101   ; .BBB
-    !byte %00010101   ; .BBB
-    !byte %01010101   ; BBBB
-    !byte %01010101   ; BBBB
-    !byte %01010101   ; BBBB
-    !byte %01010001   ; BB.B
-    !byte %01010001   ; BB.B
-    !byte %01010101   ; BBBB
-                         ; CH_SPL / CH_SPR: a spike after
-                         ; spike-normal.svg, hires (the lower
-                         ; half of its cell)
-    !byte %..#....#
-    !byte %..#....#
-    !byte %.###..##
-    !byte %.###..##
-    !byte %#####.##
-    !byte %#####.##
-    !byte %########
-    !byte %########
-    !byte %#....#..
-    !byte %#....#..
-    !byte %##..###.
-    !byte %##..###.
-    !byte %##.#####
-    !byte %##.#####
-    !byte %########
-    !byte %########
+!source "gfx/tile_gfx.asm"    ; CH_PTL, CH_PTR, CH_PBL, CH_PBR
+!source "gfx/tile_spike.asm"  ; CH_SPL / CH_SPR: a spike after spike-normal.svg, hires
+                              ; (read right after tile_gfx, as its chars 4-5)
 
 ; ---- sprite shapes; the VIC sees the char ROM shadow under
 ; $2000, so they never start below it ----
 !if * < $2000 { !fill $2000 - *, 0 }
 !align 63, 0
 
-; the hero after player.svg: the red body...
-spr_body:
-    !byte %########, %####...., %........   ; RRRRRRRRRRRR
-    !byte %########, %####...., %........   ; RRRRRRRRRRRR
-    !byte %########, %####...., %........   ; RRRRRRRRRRRR
-    !byte %###..##., %.###...., %........   ; RRRWWRRWWRRR
-    !byte %###..##., %.###...., %........   ; RRRW.RRW.RRR
-    !byte %###..##., %.###...., %........   ; RRRW.RRW.RRR
-    !byte %########, %####...., %........   ; RRRRRRRRRRRR
-    !byte %########, %####...., %........   ; RRRRRRRRRRRR
-    !byte %####...., %####...., %........   ; RRRR....RRRR
-    !byte %########, %####...., %........   ; RRRRRRRRRRRR
-    !byte %########, %####...., %........   ; RRRRRRRRRRRR
-    !byte %########, %####...., %........   ; RRRRRRRRRRRR
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte 0
-; ...his eyes, looking right...
-spr_eyer:
-    !byte %........, %........, %........   ; RRRRRRRRRRRR
-    !byte %........, %........, %........   ; RRRRRRRRRRRR
-    !byte %........, %........, %........   ; RRRRRRRRRRRR
-    !byte %...##..#, %#......., %........   ; RRRWWRRWWRRR
-    !byte %...#...#, %........, %........   ; RRRW.RRW.RRR
-    !byte %...#...#, %........, %........   ; RRRW.RRW.RRR
-    !byte %........, %........, %........   ; RRRRRRRRRRRR
-    !byte %........, %........, %........   ; RRRRRRRRRRRR
-    !byte %........, %........, %........   ; RRRR....RRRR
-    !byte %........, %........, %........   ; RRRRRRRRRRRR
-    !byte %........, %........, %........   ; RRRRRRRRRRRR
-    !byte %........, %........, %........   ; RRRRRRRRRRRR
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte 0
-; ...and left
-spr_eyel:
-    !byte %........, %........, %........   ; RRRRRRRRRRRR
-    !byte %........, %........, %........   ; RRRRRRRRRRRR
-    !byte %........, %........, %........   ; RRRRRRRRRRRR
-    !byte %...##..#, %#......., %........   ; RRRWWRRWWRRR
-    !byte %....#..., %#......., %........   ; RRR.WRR.WRRR
-    !byte %....#..., %#......., %........   ; RRR.WRR.WRRR
-    !byte %........, %........, %........   ; RRRRRRRRRRRR
-    !byte %........, %........, %........   ; RRRRRRRRRRRR
-    !byte %........, %........, %........   ; RRRR....RRRR
-    !byte %........, %........, %........   ; RRRRRRRRRRRR
-    !byte %........, %........, %........   ; RRRRRRRRRRRR
-    !byte %........, %........, %........   ; RRRRRRRRRRRR
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte 0
-; the exit door after exit.svg: the gold frame (y expanded)...
-spr_frame:
-    !byte %########, %########, %........   ; ################
-    !byte %########, %########, %........   ; ################
-    !byte %########, %########, %........   ; ################
-    !byte %########, %########, %........   ; ################
-    !byte %########, %########, %........   ; ################
-    !byte %########, %########, %........   ; ################
-    !byte %########, %########, %........   ; ################
-    !byte %########, %########, %........   ; ################
-    !byte %########, %########, %........   ; ################
-    !byte %########, %########, %........   ; ################
-    !byte %########, %########, %........   ; ################
-    !byte %########, %########, %........   ; ################
-    !byte %########, %########, %........   ; ################
-    !byte %########, %########, %........   ; ################
-    !byte %########, %########, %........   ; ################
-    !byte %########, %########, %........   ; ################
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte 0
-; ...and the door in front of it, multicolor: yellow, a white
-; highlight, a black knob
-spr_exit:
-    !byte %00000000, %00000000, %00000000   ; ........
-    !byte %00000000, %00000000, %00000000   ; ........
-    !byte %00101110, %10101000, %00000000   ; .YWYYYY.
-    !byte %00101110, %10101000, %00000000   ; .YWYYYY.
-    !byte %00101110, %10101000, %00000000   ; .YWYYYY.
-    !byte %00101110, %10101000, %00000000   ; .YWYYYY.
-    !byte %00101110, %10101000, %00000000   ; .YWYYYY.
-    !byte %00101110, %10101000, %00000000   ; .YWYYYY.
-    !byte %00101110, %10101000, %00000000   ; .YWYYYY.
-    !byte %00101110, %10011000, %00000000   ; .YWYYKY.
-    !byte %00101110, %10101000, %00000000   ; .YWYYYY.
-    !byte %00101110, %10101000, %00000000   ; .YWYYYY.
-    !byte %00101110, %10101000, %00000000   ; .YWYYYY.
-    !byte %00101110, %10101000, %00000000   ; .YWYYYY.
-    !byte %00101110, %10101000, %00000000   ; .YWYYYY.
-    !byte %00101010, %10101000, %00000000   ; .YYYYYY.
-    !byte %00000000, %00000000, %00000000
-    !byte %00000000, %00000000, %00000000
-    !byte %00000000, %00000000, %00000000
-    !byte %00000000, %00000000, %00000000
-    !byte %00000000, %00000000, %00000000
-    !byte 0
-; the tricky spike after spike-tricky.svg: orange spikes...
-spr_tbody:
-    !byte %..#....#, %#....#.., %........   ; ..#....##....#..
-    !byte %..#....#, %#....#.., %........   ; ..#....##....#..
-    !byte %.###..##, %##..###., %........   ; .###..####..###.
-    !byte %.###..##, %##..###., %........   ; .###..####..###.
-    !byte %#####..., %...#####, %........   ; #####.WWWW.#####
-    !byte %#####..., %...#####, %........   ; #####.W..W.#####
-    !byte %########, %########, %........   ; ################
-    !byte %########, %########, %........   ; ################
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte 0
-; ...and the white of its eye
-spr_teye:
-    !byte %........, %........, %........   ; ..#....##....#..
-    !byte %........, %........, %........   ; ..#....##....#..
-    !byte %........, %........, %........   ; .###..####..###.
-    !byte %........, %........, %........   ; .###..####..###.
-    !byte %......##, %##......, %........   ; #####.WWWW.#####
-    !byte %......#., %.#......, %........   ; #####.W..W.#####
-    !byte %........, %........, %........   ; ################
-    !byte %........, %........, %........   ; ################
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte %........, %........, %........
-    !byte 0
+; (assets_src/*.aseprite, exported by WarpEngine Paint)
+!source "gfx/spr_body.asm"    ; the hero after player.svg: the red body...
+!source "gfx/spr_eyer.asm"    ; ...his eyes, looking right...
+!source "gfx/spr_eyel.asm"    ; ...and left
+!source "gfx/spr_frame.asm"   ; the exit door after exit.svg: the gold frame (y expanded)...
+!source "gfx/spr_exit.asm"    ; ...and the door in front of it, multicolor: yellow,
+                              ; a white highlight, a black knob
+!source "gfx/spr_tbody.asm"   ; the tricky spike after spike-tricky.svg: orange spikes...
+!source "gfx/spr_teye.asm"    ; ...and the white of its eye
 
-SPR_BODY  = spr_body DIV 64
-SPR_EYER  = spr_eyer DIV 64
-SPR_EYEL  = spr_eyel DIV 64
-SPR_FRAME = spr_frame DIV 64
-SPR_EXIT  = spr_exit DIV 64
-SPR_TBODY = spr_tbody DIV 64
-SPR_TEYE  = spr_teye DIV 64
+SPR_BODY  = spr_body0 DIV 64
+SPR_EYER  = spr_eyer0 DIV 64
+SPR_EYEL  = spr_eyel0 DIV 64
+SPR_FRAME = spr_frame0 DIV 64
+SPR_EXIT  = spr_exit0 DIV 64
+SPR_TBODY = spr_tbody0 DIV 64
+SPR_TEYE  = spr_teye0 DIV 64
 
 !if * > CHARSET { !error "the program ran into the charset at $3800" }

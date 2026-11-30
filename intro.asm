@@ -121,25 +121,9 @@ g8_next:
     bne g8_row
     rts
 
-; ---- 8x8 letter bitmaps ----
-glyph_t:
-    !byte %########
-    !byte %########
-    !byte %..####..
-    !byte %..####..
-    !byte %..####..
-    !byte %..####..
-    !byte %..####..
-    !byte %..####..
-glyph_g:
-    !byte %..####..
-    !byte %.######.
-    !byte %##....##
-    !byte %##......
-    !byte %##..####
-    !byte %##....##
-    !byte %.######.
-    !byte %..####..
+; ---- 8x8 letter bitmaps (assets_src/*.aseprite, exported by WarpEngine Paint) ----
+!source "gfx/glyph_t.asm"
+!source "gfx/glyph_g.asm"
 
 ; deep blue - cyan - white (colors 0-7: multicolor mode is on)
 introwash:

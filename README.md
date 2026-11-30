@@ -101,6 +101,16 @@ A solved level shows the next level's name in the status row.
 | `gfx.asm`    | charset, tiles, sprites, fades                   |
 | `script.asm` | test builds only: the scripted joystick          |
 
+The graphics are indexed `.aseprite` files in `assets_src/`: the sprites
+(`spr_*`, 24×21; `spr_exit` multicolor, the others hires), the platform
+tile (`tile_gfx`, 2×2 multicolor chars), the spike (`tile_spike`, 2 hires
+chars, read right after the platform's) and the intro's letters
+(`glyph_*`). Edit them in the WarpEngine Toolbox's Paint (or
+Aseprite/LibreSprite); *WarpEngine: Export Sprite* / *Export All Sprites*
+writes `gfx/*.asm` from them, so do not edit those by hand. The shared
+colors (`$d021` black, `$d022` brown, `$d023` light green, `$d025` black,
+`$d026` white) are in `.warpengine/paint.json`.
+
 ## License
 
 MIT

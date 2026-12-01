@@ -1,0 +1,59 @@
+{
+  "colors": {
+    "c64": {
+      "default": {
+        "background": 0,
+        "d022": 9,
+        "d023": 13,
+        "d025": 0,
+        "d026": 1
+      }
+    }
+  },
+  "exports": {
+    "assets_src/glyph_g.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/glyph_g.asm"
+    },
+    "assets_src/glyph_t.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/glyph_t.asm"
+    },
+    "assets_src/spr_body.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/spr_body.asm"
+    },
+    "assets_src/spr_exit.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/spr_exit.asm"
+    },
+    "assets_src/spr_eyel.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/spr_eyel.asm"
+    },
+    "assets_src/spr_eyer.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/spr_eyer.asm"
+    },
+    "assets_src/spr_frame.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/spr_frame.asm"
+    },
+    "assets_src/spr_tbody.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/spr_tbody.asm"
+    },
+    "assets_src/spr_teye.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/spr_teye.asm"
+    },
+    "assets_src/tile_gfx.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/tile_gfx.asm"
+    },
+    "assets_src/tile_spike.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/tile_spike.asm"
+    }
+  }
+}

@@ -109,7 +109,7 @@ chars, read right after the platform's) and the intro's letters
 Aseprite/LibreSprite); *WarpEngine: Export Sprite* / *Export All Sprites*
 writes `gfx/*.asm` from them, so do not edit those by hand. The shared
 colors (`$d021` black, `$d022` brown, `$d023` light green, `$d025` black,
-`$d026` white) are in `.warpengine/paint.json`.
+`$d026` white) are in `we.paint.json`.
 
 ## License
 

@@ -60,7 +60,7 @@ make run     # in VICE (x64sc)
 The CI (`.woodpecker.yaml`, `platform: c64`) gets its pipeline from the
 update server: it assembles `main.asm` with ACME, packs the browser and
 native players, and publishes a release on every push to `master`. A new
-version is a `metadata.json` version bump and a push.
+version is a `we.metadata.json` version bump and a push.
 
 ## Testing
 

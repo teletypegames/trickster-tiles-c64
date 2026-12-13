@@ -90,6 +90,7 @@ A solved level shows the next level's name in the status row.
 
 | file         | contents                                         |
 |--------------|--------------------------------------------------|
+| `lib/acmelib/` | [acmelib](https://git.teletypegames.org/libs/acmelib) 1.1.0, a git subtree (never edited here): the screen and text routines, the big letters, input, the effect driver, the Teletype Games intro |
 | `main.asm`   | BASIC stub, setup, main loop                     |
 | `defs.asm`   | registers, constants, zero page, macros          |
 | `intro.asm`  | the TTG boot logo                                |

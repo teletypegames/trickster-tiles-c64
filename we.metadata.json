@@ -7,5 +7,6 @@
   "repo": "https://git.teletypegames.org/games/trickster-tiles-c64",
   "license": "MIT",
   "category": "game",
+  "directory_name": "TRICKSTER",
   "version": "1.0.0"
 }
